@@ -1,0 +1,32 @@
+# Build output
+/target
+/out
+/dist
+*.exe
+*.dll
+*.pdb
+
+# Game data (never commit your copy of Ultima VIII)
+/U8/
+/u8/
+*.FLX
+*.flx
+*.SKF
+*.skf
+EUSECODE.*
+USECODE/
+STATIC/
+SOUND/
+GAMEDAT/
+SAVEGAME/
+
+# Local files
+*.sf2
+*.wav
+/music/
+/voice-packs/assets/
+voice-lines.json
+u8view-jp.log
+*.log
+.DS_Store
+Thumbs.db

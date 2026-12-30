@@ -1,0 +1,44 @@
+[package]
+name = "u8view"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+u8data = { path = "../u8data" }
+u8engine = { path = "../u8engine" }
+u8render = { path = "../u8render" }
+wgpu = "30"
+winit = "0.30"
+pollster = "0.4"
+anyhow = "1"
+# Book and scroll text in a real typeface (EB Garamond, assets/OFL.txt).
+ab_glyph = "0.2"
+# Discord Rich Presence (local IPC; nothing over the network from us).
+discord-rich-presence = "1.1"
+# The window icon (icon/open-u8-128.png).
+png = "0.18"
+# The folder picker when the game data isn't found (xdg portal on Linux, native elsewhere).
+rfd = "0.18"
+cpal = { version = "0.18", optional = true }
+# Voice packs' clips (MP3 only, pure Rust).
+symphonia = { version = "0.5", default-features = false, features = ["mp3"], optional = true }
+gilrs = { version = "0.11", optional = true }
+
+[features]
+default = ["audio", "gamepad"]
+# Music output. On Linux this needs ALSA headers: `sudo dnf install alsa-lib-devel` (Fedora).
+audio = ["dep:cpal", "dep:symphonia"]
+# Game controllers (Steam Deck, ROG Ally, any Xbox-style pad). On Linux this needs libudev
+# headers: `sudo dnf install systemd-devel` (Fedora).
+gamepad = ["dep:gilrs"]
+
+[dev-dependencies]
+# (Checks the shaders compile, to SPIR-V for Vulkan, Metal and HLSL too, without a GPU.)
+naga = { version = "30", features = ["wgsl-in", "spv-out", "msl-out", "hlsl-out"] }
+# (Reads what the Discord test sends.)
+serde_json = "1"
+
+[build-dependencies]
+# The .exe's icon (icon/open-u8.ico) on Windows builds.
+embed-resource = "3"
